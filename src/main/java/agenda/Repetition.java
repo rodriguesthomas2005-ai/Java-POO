@@ -1,15 +1,16 @@
 package agenda;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Repetition {
-    public ChronoUnit getFrequency() {
-        return myFrequency;
-    }
+    
+    /**
+     * La terminaison d'une répétition (optionnelle)
+     */
+    private Termination myTermination = null;
 
     /**
      * Stores the frequency of this repetition, one of :
@@ -21,8 +22,21 @@ public class Repetition {
      */
     private final ChronoUnit myFrequency;
 
+    /**
+     * Les exceptions à la répétition
+     */
+    private final Set<LocalDate> exceptions = new HashSet<>();
+
     public Repetition(ChronoUnit myFrequency) {
         this.myFrequency = myFrequency;
+    }
+
+    public ChronoUnit getFrequency() {
+        return myFrequency;
+    }
+    
+    public Termination getTermination() {
+        return myTermination;
     }
 
     /**
@@ -30,8 +44,12 @@ public class Repetition {
      * @param date un date à laquelle l'événement ne doit pas se répéter
      */
     public void addException(LocalDate date) {
-        // TODO : implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        this.exceptions.add(date);
+    }
+    
+    /** Vérifie si le jour donné est une exception */
+    public boolean isException(LocalDate date) {
+        return exceptions.contains(date);
     }
 
     /**
@@ -39,8 +57,6 @@ public class Repetition {
      * @param termination la terminaison de la répétition
      */
     public void setTermination(Termination termination) {
-        // TODO : implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
-
+        this.myTermination = termination;
     }
 }
